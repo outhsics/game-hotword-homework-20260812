@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生财有术·AI产品航海（国外-热词游戏站）关卡1作业：游戏热词选词判断表</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #1f2329;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #2f6feb;
+    --brand-soft: #eaf1ff;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --neutral-bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* ---------- 工具条 ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  }
+  .toolbar .tip { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer;
+    font-size: 13.5px; transition: .15s;
+  }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { opacity: .9; color: #fff; }
+
+  /* ---------- 卡片 ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2 .no {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px;
+    background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600;
+  }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; margin-top: 14px; }
+  .meta { background: var(--neutral-bg); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  .meta b { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .meta span { font-weight: 600; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- 判断表 ---------- */
+  .table-wrap { overflow-x: auto; }
+  table.judge { width: 100%; border-collapse: collapse; min-width: 980px; }
+  table.judge th, table.judge td {
+    border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+    font-size: 13.5px;
+  }
+  table.judge th { background: var(--brand-soft); color: var(--brand); font-weight: 600; white-space: nowrap; }
+  table.judge td.g-name { font-weight: 600; min-width: 150px; }
+  [contenteditable="true"] {
+    outline: none; border-radius: 4px; cursor: text;
+    min-height: 22px; padding: 2px 4px; margin: -2px -4px;
+  }
+  [contenteditable="true"]:hover { background: #fffbe6; }
+  [contenteditable="true"]:focus { background: #fffdf0; box-shadow: 0 0 0 2px var(--brand); }
+
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill.up   { background: var(--bad-bg);  color: var(--bad); }   /* 涨=红涨 */
+  .pill.down { background: var(--ok-bg);   color: var(--ok); }    /* 跌=绿跌 */
+  .pill.flat { background: var(--neutral-bg); color: var(--muted); }
+  .pill.pending { background: var(--warn-bg); color: var(--warn); }
+  .pill.do   { background: var(--ok-bg);   color: var(--ok); }
+  .pill.no   { background: var(--bad-bg);  color: var(--bad); }
+  .pill.wait { background: var(--warn-bg); color: var(--warn); }
+
+  .tag {
+    display: inline-block; padding: 1px 7px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 500; margin-left: 6px; vertical-align: 1px;
+    background: var(--warn-bg); color: var(--warn); border: 1px dashed #d97706;
+  }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .note code { background: var(--neutral-bg); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  /* ---------- 图例 ---------- */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+
+  /* ---------- 核验步骤 ---------- */
+  ol.steps { margin: 6px 0 0; padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+  ol.steps .s-link { font-size: 13px; word-break: break-all; }
+
+  /* ---------- 文案区 ---------- */
+  textarea.copy {
+    width: 100%; min-height: 260px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    font-family: inherit; font-size: 13.5px; line-height: 1.75; background: #fafafa;
+  }
+  .row-end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .callout {
+    border-left: 4px solid var(--brand); background: var(--brand-soft);
+    border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .callout.warn { border-color: var(--warn); background: var(--warn-bg); }
+  .callout.ok { border-color: var(--ok); background: var(--ok-bg); }
+
+  /* ---------- 打印 / 截图 ---------- */
+  .print-hide { }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .no-print { display: none !important; }
+    .page { max-width: none; padding: 0; }
+    .card { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+    table.judge { min-width: 0; font-size: 12px; }
+    table.judge th, table.judge td { padding: 6px 8px; }
+    [contenteditable="true"]:hover, [contenteditable="true"]:focus { background: transparent; box-shadow: none; }
+    .page { padding: 10px 0; }
+    h1 { font-size: 18px; }
+    h2 { font-size: 15px; }
+  }
+  @media (max-width: 640px) {
+    .page { padding: 16px 12px 48px; }
+    .card { padding: 16px; }
+    h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部工具条 -->
+  <div class="toolbar">
+    <button class="btn primary" onclick="window.print()">🖨 打印 / 导出 PDF</button>
+    <button class="btn" onclick="exportScreenshotHint()">📸 截图导出提示</button>
+    <button class="btn" onclick="copySubmission()">📋 复制提交文案</button>
+    <button class="btn" onclick="resetEditable()">↺ 恢复字段默认值</button>
+    <span class="tip">表格单元格均可直接点击编辑；编辑后保存本文件即可。</span>
+  </div>
+
+  <!-- 标题 -->
+  <div class="card no-print">
+    <h1>🎮 游戏热词选词作业 · 判断表</h1>
+    <p class="sub">「生财有术」AI 产品航海（国外 · 热词游戏站）· 关卡 1 交付物</p>
+    <div class="meta-grid">
+      <div class="meta"><b>作业人</b><span>________（待填写）</span></div>
+      <div class="meta"><b>日期</b><span>2026-08-09</span></div>
+      <div class="meta"><b>核心任务</b><span>选定 3 个候选游戏词，给出做/不做判断</span></div>
+      <div class="meta"><b>数据状态</b><span>⚠️ 全部为「待用户复核」</span></div>
+    </div>
+    <div class="callout warn" style="margin-top:16px">
+      <b>重要声明：</b>本页面中的 <b>Google Trends 趋势、KD 难度、细分词数量、首页竞争难度</b> 等均为<b>待核验占位</b>，
+      未接入任何付费工具、也未编造真实数据。请在下方「核验清单」的步骤里用 Google Trends / Google 搜索 / 免费工具逐项复核后再提交。
+    </div>
+  </div>
+
+  <!-- 判断表 -->
+  <div class="card">
+    <h2><span class="no">1</span> 三个候选游戏词 · 判断表</h2>
+    <p class="sub" style="margin-bottom:12px">点击任意单元格直接编辑；「涨/平/跌」「做/不做」点击即可切换。💡 表中每行默认给出「我的初步判断（草案）」，全部打上<span class="tag">待用户复核</span>标记。</p>
+
+    <div class="table-wrap">
+      <table class="judge" id="judgeTable">
+        <thead>
+          <tr>
+            <th style="width:170px">游戏名</th>
+            <th>Google Trends 趋势<span style="font-weight:400">（涨/平/跌）</span></th>
+            <th>KD 难度</th>
+            <th>细分关键词数量</th>
+            <th>Google 首页竞争难度</th>
+            <th style="width:120px">做 / 不做判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 行1 -->
+          <tr>
+            <td class="g-name"><span contenteditable="true">怪物猎人：荒野<br><small style="font-weight:400;color:var(--muted)">Monster Hunter Wilds</small></span><span class="tag">待复核</span></td>
+            <td>
+              <span class="pill up" onclick="cyclePill(this)">涨</span>
+              <div class="note">初判：2025-02 发售为近期大热单机 IP，搜量处于上升期。<b>数值/近 90 天曲线需复核</b>。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">高（待核验具体值）</span><span class="tag">待复核</span>
+              <div class="note">通用游戏词 KD 普遍偏高，需以工具实测为准（计划用 Ahrefs/免费工具核验）。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">中（如 wilds build / weapons / dlc 等细分长尾）</span>
+              <div class="note">细分词需在关键词工具中拉列表确认数量。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">高：大厂官方+攻略站霸榜</span>
+              <div class="note">首页被 IGN、GameSpot、官方、Reddit 占据，新站难进。</div>
+            </td>
+            <td>
+              <span class="pill no" onclick="cycleDecision(this)">不做</span>
+              <div class="note">头词竞争过强；若做建议只做 long-tail 工具页而非头词。</div>
+            </td>
+          </tr>
+          <!-- 行2 -->
+          <tr>
+            <td class="g-name"><span contenteditable="true">GTA 6 / GTA VI<br><small style="font-weight:400;color:var(--muted)">侠盗猎车手 VI</small></span><span class="tag">待复核</span></td>
+            <td>
+              <span class="pill up" onclick="cyclePill(this)">涨</span>
+              <div class="note">初判：临近发售的全球超级热门，趋势大概率在涨，需 Google Trends 复核。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">极高（待核验具体值）</span><span class="tag">待复核</span>
+              <div class="note">现象级 IP，KD 极难，几乎不可竞争头词。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">多：news / leak / release date / trailer 等海量细分</span>
+              <div class="note">细分词极多但流量都被大媒体吃掉。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">极高：主流媒体秒发新闻，时效性极强</span>
+              <div class="note">新闻类站点竞争，需极高更新速度。</div>
+            </td>
+            <td>
+              <span class="pill wait" onclick="cycleDecision(this)">待定</span>
+              <div class="note">除非做信息聚合/工具，否则建议不做纯内容站。</div>
+            </td>
+          </tr>
+          <!-- 行3 -->
+          <tr>
+            <td class="g-name"><span contenteditable="true">我的世界<br><small style="font-weight:400;color:var(--muted)">Minecraft</small></span><span class="tag">待复核</span></td>
+            <td>
+              <span class="pill flat" onclick="cyclePill(this)">平</span>
+              <div class="note">初判：长青 IP，趋势相对稳定，具体曲线需复核。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">中-高（待核验具体值）</span><span class="tag">待复核</span>
+              <div class="note">头词难，但细分玩法/模组词较多可切入。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">多：seed / mod / server / farm guide 等海量长尾</span>
+              <div class="note">细分长尾充足，适合工具/指南型页面。</div>
+            </td>
+            <td>
+              <span contenteditable="true" class="ed">中：垂直站与工具站并存，比单机头词略友好</span>
+              <div class="note">指南/种子生成器类工具仍有长尾空间。</div>
+            </td>
+            <td>
+              <span class="pill do" onclick="cycleDecision(this)">做</span>
+              <div class="note">初判最适合作为「热词游戏站」切入点：细分词多、有工具化空间。</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend" style="margin-top:14px">
+      <div class="legend-item"><span class="pill up">涨</span> 趋势上涨</div>
+      <div class="legend-item"><span class="pill flat">平</span> 趋势平稳</div>
+      <div class="legend-item"><span class="pill down">跌</span> 趋势下跌</div>
+      <div class="legend-item"><span class="pill do">做</span> 建议做</div>
+      <div class="legend-item"><span class="pill no">不做</span> 建议不做</div>
+      <div class="legend-item"><span class="pill wait">待定</span> 待复核后定</div>
+      <div class="legend-item"><span class="tag">待复核</span> 待用户复核的字段</div>
+    </div>
+  </div>
+
+  <!-- 数据来源 -->
+  <div class="card no-print">
+    <h2><span class="no">2</span> 数据来源说明（明确标注，不编造）</h2>
+    <ul style="margin:0;padding-left:22px">
+      <li><b>Google Trends 趋势</b>：来源 = <a href="https://trends.google.com/trends/" target="_blank" rel="noopener">trends.google.com/trends/</a>（免费），选择国家/地区+近 90 天 / 近 12 个月复核「涨/平/跌」。</li>
+      <li><b>KD 难度</b>：来源 = 计划使用 Ahrefs 免费关键词工具 / Semrush / Ubersuggest / Google Keyword Planner（免费版即可）；当前页面<b>未接入</b>，显示为「待核验具体值」。</li>
+      <li><b>细分关键词数量</b>：来源 = 同上关键词工具的「相关/细分关键词」列表条数；需实际拉取后填写。</li>
+      <li><b>Google 首页竞争难度</b>：来源 = 在 Google（建议无痕窗口）搜索目标词，人工查看首页站点构成与数量；非自动化工具结果。</li>
+      <li><b>候选词</b>：基于公开近期游戏热点初选（怪物猎人：荒野 2025-02 发售、GTA6 临近发售、Minecraft 长青 IP），<b>不构成实时数据</b>。</li>
+    </ul>
+  </div>
+
+  <!-- 核验清单 -->
+  <div class="card no-print">
+    <h2><span class="no">3</span> 待用户复核清单 · 具体核验步骤</h2>
+    <p class="sub" style="margin-bottom:10px">下面的链接均为公开免费入口；请按步骤逐词复核后回填判断表，再把最终结果截图用于作业提交。</p>
+
+    <h3 style="font-size:14.5px;margin:14px 0 6px">① Google Trends（判断涨/平/跌）</h3>
+    <ol class="steps">
+      <li>打开 <a class="s-link" href="https://trends.google.com/trends/" target="_blank" rel="noopener">https://trends.google.com/trends/</a></li>
+      <li>在搜索框依次输入：<code>Monster Hunter Wilds</code>、<code>GTA 6</code>、<code>Minecraft</code>（可同时加入对比，用“+”分隔）。</li>
+      <li>把时间范围切到「近 90 天」和「近 12 个月」各看一次，地区建议选 United States 或 Worldwide（目标站点面向地区）。</li>
+      <li>看整体曲线走势与近 3 个月方向，在判断表里记录为 涨 / 平 / 跌。</li>
+    </ol>
+
+    <h3 style="font-size:14.5px;margin:14px 0 6px">② KD 难度 & 细分词数量（免费工具）</h3>
+    <ol class="steps">
+      <li>Ahrefs 免费工具：<a class="s-link" href="https://ahrefs.com/keyword-generator" target="_blank" rel="noopener">https://ahrefs.com/keyword-generator</a>（无需付费，登录即可看到部分 KD/搜索量）。</li>
+      <li>Semrush / Ubersuggest / Google Keyword Planner 任一亦可；对比同一个月度搜量与 KD 分数。</li>
+      <li>把「细分关键词数量」用工具返回的相关关键词条数填写，并注明使用的工具与日期。</li>
+    </ol>
+
+    <h3 style="font-size:14.5px;margin:14px 0 6px">③ Google 首页竞争难度（人工复核）</h3>
+    <ol class="steps">
+      <li>无痕窗口打开 <a class="s-link" href="https://www.google.com" target="_blank" rel="noopener">https://www.google.com</a></li>
+      <li>分别搜索：<code>monster hunter wilds</code>、<code>gta 6</code>、<code>minecraft</code>（建议再加带意图的长尾，如 <code>minecraft seed</code>）。</li>
+      <li>统计首页前 10 条里：官方站 / 大媒体（IGN、GameSpot、Forbes）/ 攻略站 / 工具站 / 论坛各占多少，判断新站进入难度。</li>
+      <li>把结论写回「Google 首页竞争难度」列。</li>
+    </ol>
+
+    <div class="callout ok">
+      ✅ 复核完成后：<b>点击「打印 / 导出 PDF」</b>把整页保存为 PDF，或按下方「截图导出提示」用系统截图保存判断表截图——这就是关卡 1 要提交的「判断表截图」。再配合「复制提交文案」里的文字一起提交。
+    </div>
+  </div>
+
+  <!-- 提交文案 -->
+  <div class="card no-print">
+    <h2><span class="no">4</span> 作业提交文案（草稿）</h2>
+    <p class="sub" style="margin-bottom:10px">可先复制到作业提交处，复核数据后把「待复核」替换为实际数值即可。</p>
+    <textarea class="copy" id="submissionText">【生财有术 AI 产品航海 · 关卡1作业】游戏热词选词判断表
+
+一、作业结论（3 个候选游戏词）
+1. 怪物猎人：荒野（Monster Hunter Wilds）
+   - Google Trends 趋势：涨/平/跌 = ___（待复核）
+   - KD 难度：___（待复核具体值）
+   - 细分关键词数量：___（待复核，工具为准）
+   - Google 首页竞争难度：高，大媒体+官方霸榜（待复核）
+   - 判断：不做头词；如做只做细分长尾/工具页
+
+2. GTA 6（侠盗猎车手 VI）
+   - Google Trends 趋势：涨/平/跌 = ___（待复核）
+   - KD 难度：极高（待复核）
+   - 细分关键词数量：多（news/leak/release date 等）（待复核）
+   - Google 首页竞争难度：极高，新闻时效性站主导（待复核）
+   - 判断：待定；除非做信息聚合/工具，否则不建议做
+
+3. 我的世界（Minecraft）
+   - Google Trends 趋势：涨/平/跌 = ___（待复核）
+   - KD 难度：中-高（待复核）
+   - 细分关键词数量：多（seed/mod/server/farm guide）（待复核）
+   - Google 首页竞争难度：中，垂直站与工具站并存（待复核）
+   - 判断：做 —— 细分词充足、有工具化空间，最适合作为「热词游戏站」切入点
+
+二、数据来源说明
+- Google Trends 趋势：trends.google.com/trends/（免费，近90天+近12个月复核）
+- KD / 细分词数量：Ahrefs 免费关键词生成器 / Semrush / Ubersuggest / Google Keyword Planner（计划免费版核验，未接入付费工具）
+- 首页竞争难度：Google 无痕窗口人工搜索前10条站点构成
+- 候选词依据：公开近期游戏热点（MH Wilds 2025-02 发售、GTA6 临近发售、Minecraft 长青 IP）；以上所有数值均待我本人复核后替换
+
+三、本关收获 / 卡点
+- 收获（草稿，待补写）：学会了「趋势×难度×细分词数量×首页竞争」四维选词框架；认识到热词游戏站应优先切细分长尾与工具化内容，而不是硬刚大媒体头词。
+- 卡点（草稿，待补写）：① 免费工具能看到的 KD/搜索量有限；② Google Trends 的时间窗口与地区选择会影响「涨/平/跌」判断；③ 无痕搜索受个人搜索结果个性化影响，需多次验证。
+- 数据复核状态：本轮为「待复核」占位稿，需在提交前用上方链接逐项复核后替换为真实数值。
+
+四、交付说明
+- 本页为可编辑静态网页（本地直接打开），表格单元格可直接修改；
+- 复核后「打印/导出 PDF」或截图即可作为判断表截图提交。
+</textarea>
+    <div class="row-end">
+      <button class="btn" onclick="copySubmission()">📋 复制以上文案</button>
+    </div>
+  </div>
+
+  <!-- 卡点/收获占位 -->
+  <div class="card no-print">
+    <h2><span class="no">5</span> 本关收获 / 卡点（占位草稿，可直接编辑）</h2>
+    <p class="sub" style="margin-bottom:8px">以下为草稿，请替换为真实感受；打印时会包含该部分。</p>
+    <p><b>收获：</b><span contenteditable="true">掌握了「Google Trends 趋势 × KD 难度 × 细分词数量 × 首页竞争难度」四维判断表，明确了热词游戏站应优先选细分长尾/工具化词、避开大媒体头词的思路。（待补充）</span></p>
+    <p><b>卡点：</b><span contenteditable="true">① 免费工具数据有限，KD 精确值难获取；② Trends 的地区/时间窗口对结论影响大；③ 首页竞争难度的“人工判断”不够量化，建议后续用工具辅助。（待补充）</span></p>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="card no-print" style="text-align:center">
+    <p style="margin:0;color:var(--muted);font-size:12.5px">
+      本页面仅用于「生财有术」关卡 1 作业交付（本地静态文件，无外部依赖）。
+      未购买域名、未登录付费服务、未提交任何外部作业。所有数据均为待复核占位，请务必人工核验后使用。
+    </p>
+  </div>
+
+</div>
+
+<script>
+  // 涨/平/跌 循环切换
+  function cyclePill(el) {
+    const map = { "涨": "平", "平": "跌", "跌": "涨" };
+    const clsMap = { "涨": "up", "平": "flat", "跌": "down" };
+    el.textContent = map[el.textContent] || "涨";
+    el.className = "pill " + clsMap[el.textContent];
+  }
+  // 做/不做/待定 循环切换
+  function cycleDecision(el) {
+    const map = { "做": "不做", "不做": "待定", "待定": "做" };
+    const clsMap = { "做": "do", "不做": "no", "待定": "wait" };
+    el.textContent = map[el.textContent] || "做";
+    el.className = "pill " + clsMap[el.textContent];
+  }
+  // 截图导出提示
+  function exportScreenshotHint() {
+    const msg =
+      "📸 截图导出步骤：\n" +
+      "1. 打开浏览器开发者工具（F12 / Cmd+Opt+I）。\n" +
+      "2. Cmd+Shift+P → 输入 capture 或 screenshot。\n" +
+      "   或直接 Cmd+Shift+4 框选判断表区域截图。\n" +
+      "3. 如需整页长图：DevTools → Cmd+Shift+P → “Capture full size screenshot”。\n" +
+      "4. 推荐方案：点上方“打印/导出PDF”，在打印预览里选择“另存为PDF”，即为高清晰判断表。";
+    alert(msg);
+  }
+  // 复制提交文案
+  function copySubmission() {
+    const ta = document.getElementById("submissionText");
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    const done = () => {
+      const btn = event && event.target;
+      const old = btn ? btn.textContent : "";
+      if (btn) { btn.textContent = "✅ 已复制"; setTimeout(() => (btn.textContent = old), 1500); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(done, () => { document.execCommand("copy"); done(); });
+      } else {
+        document.execCommand("copy"); done();
+      }
+    } catch (e) { document.execCommand("copy"); done(); }
+  }
+  // 恢复默认值（先暂存默认内容）
+  function resetEditable() {
+    const map = {
+      "怪物猎人：荒野<br><small style=\"font-weight:400;color:var(--muted)\">Monster Hunter Wilds</small>": "怪物猎人：荒野<br><small style=\"font-weight:400;color:var(--muted)\">Monster Hunter Wilds</small>",
+      "高（待核验具体值）": "高（待核验具体值）",
+      "中（如 wilds build / weapons / dlc 等细分长尾）": "中（如 wilds build / weapons / dlc 等细分长尾）",
+      "高：大厂官方+攻略站霸榜": "高：大厂官方+攻略站霸榜",
+      "GTA 6 / GTA VI<br><small style=\"font-weight:400;color:var(--muted)\">侠盗猎车手 VI</small>": "GTA 6 / GTA VI<br><small style=\"font-weight:400;color:var(--muted)\">侠盗猎车手 VI</small>",
+      "极高（待核验具体值）": "极高（待核验具体值）",
+      "多：news / leak / release date / trailer 等海量细分": "多：news / leak / release date / trailer 等海量细分",
+      "极高：主流媒体秒发新闻，时效性极强": "极高：主流媒体秒发新闻，时效性极强",
+      "我的世界<br><small style=\"font-weight:400;color:var(--muted)\">Minecraft</small>": "我的世界<br><small style=\"font-weight:400;color:var(--muted)\">Minecraft</small>",
+      "中-高（待核验具体值）": "中-高（待核验具体值）",
+      "多：seed / mod / server / farm guide 等海量长尾": "多：seed / mod / server / farm guide 等海量长尾",
+      "中：垂直站与工具站并存，比单机头词略友好": "中：垂直站与工具站并存，比单机头词略友好"
+    };
+    const edits = document.querySelectorAll("[contenteditable='true']");
+    edits.forEach((el) => {
+      const key = el.innerHTML;
+      if (map[key] !== undefined) el.innerHTML = map[key];
+    });
+    alert("已恢复默认占位内容（你的手改内容会被覆盖；纯文本默认值保留）。");
+  }
+</script>
+</body>
+</html>

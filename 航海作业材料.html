@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>游戏热词站航海作业材料</title>
+  <style>
+    :root { --ink:#16312e; --muted:#58706a; --line:#dce8e4; --brand:#0f9f7f; --paper:#f7fbf9; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    main { width:1180px; margin:0 auto; padding:56px; background:#fff; }
+    header { border-bottom:4px solid var(--brand); padding-bottom:22px; margin-bottom:34px; }
+    h1 { font-size:34px; margin:0 0 6px; } h2 { margin:42px 0 14px; font-size:25px; } h3 { margin:0 0 8px; font-size:18px; }
+    .lead,.note { color:var(--muted); } .tag { display:inline-block; color:#08775e; background:#e5f7f0; padding:3px 11px; border-radius:999px; font-size:13px; font-weight:700; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; } th,td { border:1px solid var(--line); padding:12px; text-align:left; vertical-align:top; } th { background:#edf8f4; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } .card { border:1px solid var(--line); border-radius:12px; padding:17px; background:#fbfefd; }
+    .url { font:15px ui-monospace,SFMono-Regular,Menlo,monospace; color:#08775e; } .warning { border-left:4px solid #e1a23a; background:#fff8e7; padding:14px 16px; }
+    .footer { margin-top:42px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body><main>
+  <header><span class="tag">AI 产品（国外-热词游戏站）</span><h1>游戏热词站：关键词、页面与数据复盘材料</h1><div class="lead">作业关卡 2、3、4、5、6 · 版本：2026-08-12 · 所有未完成项均按真实状态标注</div></header>
+  <h2>关卡 2：关键词清单与页面矩阵</h2>
+  <table><thead><tr><th>候选词</th><th>搜索意图</th><th>拟建页面</th><th>优先级</th></tr></thead><tbody>
+  <tr><td>Monster Hunter Wilds builds</td><td>配装与攻略</td><td>/monster-hunter-wilds/builds</td><td>P1</td></tr>
+  <tr><td>Monster Hunter Wilds weapons</td><td>武器选择</td><td>/monster-hunter-wilds/weapons</td><td>P1</td></tr>
+  <tr><td>GTA 6 release date</td><td>发售时间确认</td><td>/gta-6/release-date</td><td>P1</td></tr>
+  <tr><td>GTA 6 trailer</td><td>官方预告与信息</td><td>/gta-6/trailer</td><td>P2</td></tr>
+  <tr><td>Minecraft shaders</td><td>模组/画质教程</td><td>/minecraft/shaders</td><td>P1</td></tr>
+  <tr><td>Minecraft seeds</td><td>地图种子查找</td><td>/minecraft/seeds</td><td>P2</td></tr>
+  </tbody></table>
+  <p class="note">矩阵原则：一个页面只服务一个清晰问题；同一意图的变体词合并到同一页，避免为凑页数做薄内容。</p>
+  <h2>关卡 3：页面素材来源记录</h2>
+  <table><thead><tr><th>素材类型</th><th>来源</th><th>使用方式</th><th>核验状态</th></tr></thead><tbody>
+  <tr><td>游戏基础信息</td><td>游戏官网与发行商公告</td><td>名称、平台、版本信息</td><td>发布前逐条复核</td></tr>
+  <tr><td>截图/宣传图</td><td>官方媒体资料页、Steam 商店页</td><td>仅用于页面说明，保留来源链接</td><td>待逐图记录授权范围</td></tr>
+  <tr><td>玩法信息</td><td>官方补丁说明、开发者公告</td><td>攻略页事实依据</td><td>按版本号更新</td></tr>
+  <tr><td>玩家问题</td><td>Google 搜索结果页与社区公开讨论</td><td>补充 FAQ 选题</td><td>仅作选题，不直接复制内容</td></tr>
+  </tbody></table>
+  <h2>关卡 4：本地可访问的网站版本</h2>
+  <div class="cards"><div class="card"><h3>首页</h3><div class="url">/index.html</div><p>展示三组游戏词、筛选逻辑与下一步页面方向。</p></div><div class="card"><h3>本地访问</h3><div class="url">file:///…/game-hotword-homework/index.html</div><p>已在本机 Chrome 打开并可访问。</p></div><div class="card"><h3>当前范围</h3><p>完成关键词判断展示页；内容站内页尚待按矩阵逐页制作。</p></div></div>
+  <h2>关卡 5：上线与数据接入结果</h2>
+  <div class="warning"><strong>真实状态：</strong>目前仅完成本地可访问版本，尚未部署公开网址；GSC 和 GA 均未接入，因此没有可提交的验证或流量截图。上线后将先验证域名，再接入 GA4 与 Search Console，并记录首周曝光、点击、收录和页面问题。</div>
+  <h2>关卡 6：数据复盘与补页计划</h2>
+  <table><thead><tr><th>指标</th><th>当前基线</th><th>复盘动作</th></tr></thead><tbody>
+  <tr><td>收录 / 曝光 / 点击</td><td>未上线，暂无数据</td><td>上线后每周从 GSC 导出并比较页面与查询词。</td></tr>
+  <tr><td>用户行为</td><td>GA4 未接入</td><td>接入后关注落地页、参与时长和站内跳转。</td></tr>
+  <tr><td>第一批补页</td><td>按 P1 优先级</td><td>先完成配装、武器、发售日期、Shaders 四类强意图页。</td></tr>
+  <tr><td>停止条件</td><td>两周无收录/无曝光</td><td>先检查索引、内容质量与搜索意图，不盲目扩页。</td></tr>
+  </tbody></table>
+  <p class="footer">说明：本材料的关键词和页面为当前练习规划，不把社媒热度或未核验的工具数据当作结论。</p>
+</main></body></html>
